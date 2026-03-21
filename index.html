@@ -22,6 +22,7 @@
             font-weight: bold;
             margin-bottom: 20px;
             letter-spacing: 1px;
+            line-height: 1.6; /* 增加行高让换行更好看 */
         }
         .quote {
             font-size: 1.1rem;
@@ -47,14 +48,16 @@
     <div class="quote">“数据从未停止增长，我的爱也是。”</div>
 
     <script>
-        // 在一起的时间
+        // 在一起的时间 (注意：月份是从0开始的，11代表12月)
         const startDate = new Date(2025, 11, 13); 
 
         function updateTimer() {
             const now = new Date();
             const diff = now - startDate;
 
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            // 【修改点】：在天数计算后 + 1
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+            
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((diff / (1000 * 60)) % 60);
             const seconds = Math.floor((diff / 1000) % 60);
