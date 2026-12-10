@@ -113,6 +113,15 @@
       text-decoration: none;
     }
     .continue:hover { background: #792744; }
+    .continue.previous {
+      min-height: 42px;
+      padding: 8px 20px;
+      border: 1px solid #d9a1b4;
+      background: transparent;
+      color: #78344d;
+      font-size: .9rem;
+    }
+    .continue.previous:hover { background: #f8e4eb; }
     .stay {
       min-height: 40px;
       padding: 4px 12px;
@@ -155,7 +164,8 @@
       <h1 id="title">给你的一封周年信</h1>
       <div class="message" id="message"></div>
       <div class="actions">
-        <a class="continue" id="continue" href="./memories.html">打开我们的回忆 <span aria-hidden="true">→</span></a>
+        <a class="continue" href="http://39.107.136.144/">开启新的记忆 <span aria-hidden="true">→</span></a>
+        <a class="continue previous" id="continue" href="./memories.html">打开我们的回忆</a>
         <button class="stay" id="stay" type="button" hidden>再读一会儿 · 暂停自动跳转</button>
         <small id="stay-status" role="status" hidden>这一页会为你留着。</small>
       </div>
