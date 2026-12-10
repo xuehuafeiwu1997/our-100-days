@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 100 Days</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fceaf0 0%, #f9d8e7 100%);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #d63384;
+            text-align: center;
+        }
+        #timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            line-height: 1.6; /* 增加行高让换行更好看 */
+        }
+        .quote {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        /* 简单的小心心动画 */
+        .heart {
+            color: #ff4d6d;
+            font-size: 30px;
+            animation: beat .8s infinite alternate;
+        }
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart">❤️</div>
+    <div style="font-size: 1.2rem; margin-bottom: 10px; color: #b05a7e;">许明洋 ❤️ 陈涛</div>
+    <div id="timer">Loading...</div>
+    <div class="quote">“数据从未停止增长，我的爱也是。”</div>
+
+    <script>
+        // 在一起的时间 (注意：月份是从0开始的，11代表12月)
+        const startDate = new Date(2025, 11, 13); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            // 【修改点】：在天数计算后 + 1
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+            
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `Since ${startDate.toLocaleDateString()}: <br><br>` +
+                `${days} Days, ${hours.toString().padStart(2, '0')} Hours, ` +
+                `${minutes.toString().padStart(2, '0')} Minutes, ` +
+                `${seconds.toString().padStart(2, '0')} Seconds`;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>

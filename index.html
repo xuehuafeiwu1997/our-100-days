@@ -1,76 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our 100 Days</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #fceaf0 0%, #f9d8e7 100%);
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            color: #d63384;
-            text-align: center;
-        }
-        #timer {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-            line-height: 1.6; /* 增加行高让换行更好看 */
-        }
-        .quote {
-            font-size: 1.1rem;
-            margin-top: 20px;
-            font-style: italic;
-            opacity: 0.8;
-        }
-        /* 简单的小心心动画 */
-        .heart {
-            color: #ff4d6d;
-            font-size: 30px;
-            animation: beat .8s infinite alternate;
-        }
-        @keyframes beat {
-            to { transform: scale(1.2); }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9dfe8">
+  <title>我们的周年信</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #53293a;
+      background: #f9dfe8;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(ellipse at 50% 12%, #fff7f7 0, #f9dfe8 62%, #efbfd2 100%);
+    }
+    .letter {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      width: min(100%, 500px);
+      padding: 14px clamp(21px, 6vw, 50px) 32px;
+      border: 1px solid #fff;
+      border-radius: 32px;
+      background: linear-gradient(160deg, #fff9f9, #fff2f6);
+      box-shadow: 0 20px 65px #903d5b2b;
+      text-align: center;
+    }
+    .illustration { position: relative; height: 136px; display: grid; place-items: end center; }
+    .envelope {
+      position: relative;
+      width: 138px;
+      height: 82px;
+      margin-bottom: 9px;
+      border-radius: 8px;
+      background: #de829e;
+      box-shadow: 0 8px 18px #a34a672c;
+      animation: arrive .65s ease-out both;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #efa3bb, #e78eab);
+      clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%);
+    }
+    .note {
+      position: absolute;
+      inset: 8px 12px 11px;
+      display: grid;
+      place-items: start center;
+      padding-top: 8px;
+      border-radius: 6px;
+      background: #fff9f3;
+      color: #b43d67;
+      font-size: 27px;
+      transform: translateY(-40px) rotate(-6deg);
+      animation: unfold 1s .44s cubic-bezier(.2,.7,.25,1) both;
+    }
+    .seal {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      width: 23px;
+      line-height: 23px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #b4436b;
+      color: white;
+      font-size: 12px;
+    }
+    .petal {
+      position: absolute;
+      width: 10px;
+      height: 15px;
+      border-radius: 70% 0 70% 70%;
+      background: #cd628493;
+      transform: rotate(var(--turn));
+      animation: drift 2.1s var(--delay) ease-out both;
+    }
+    .date { margin: 12px 0 8px; color: #8f3e5b; font-size: .78rem; letter-spacing: .19em; }
+    h1 {
+      margin: 0 0 20px;
+      color: #752d4a;
+      font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.2;
+    }
+    .message { margin: 0 auto 22px; max-width: 28ch; font-size: .98rem; line-height: 1.85; }
+    .message p { margin: 0 0 12px; }
+    .actions { display: grid; justify-items: center; gap: 8px; }
+    .continue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #963558;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .continue:hover { background: #792744; }
+    .stay {
+      min-height: 40px;
+      padding: 4px 12px;
+      border: 0;
+      background: transparent;
+      color: #78344d;
+      font: inherit;
+      font-size: .82rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 2px solid #752d4a; outline-offset: 4px; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(15px) scale(.92); } }
+    @keyframes unfold { from { transform: translateY(0) rotate(0); } }
+    @keyframes drift {
+      from { opacity: 0; transform: translate(22px, 34px) rotate(0); }
+      25% { opacity: 1; }
+      to { transform: translate(0, 0) rotate(var(--turn)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .envelope, .note, .petal { animation: none; }
+    }
+  </style>
 </head>
 <body>
-    <div class="heart">❤️</div>
-    <div style="font-size: 1.2rem; margin-bottom: 10px; color: #b05a7e;">许明洋 ❤️ 陈涛</div>
-    <div id="timer">Loading...</div>
-    <div class="quote">“数据从未停止增长，我的爱也是。”</div>
-
-    <script>
-        // 在一起的时间 (注意：月份是从0开始的，11代表12月)
-        const startDate = new Date(2025, 11, 13); 
-
-        function updateTimer() {
-            const now = new Date();
-            const diff = now - startDate;
-
-            // 【修改点】：在天数计算后 + 1
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
-            
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-
-            document.getElementById('timer').innerHTML = 
-                `Since ${startDate.toLocaleDateString()}: <br><br>` +
-                `${days} Days, ${hours.toString().padStart(2, '0')} Hours, ` +
-                `${minutes.toString().padStart(2, '0')} Minutes, ` +
-                `${seconds.toString().padStart(2, '0')} Seconds`;
-        }
-
-        setInterval(updateTimer, 1000);
-        updateTimer();
-    </script>
+  <main class="page" id="anniversary" hidden>
+    <article class="letter" aria-labelledby="title">
+      <div class="illustration" aria-hidden="true">
+        <i class="petal" style="left:15%;top:41%;--turn:27deg;--delay:.4s"></i>
+        <i class="petal" style="left:29%;top:15%;--turn:-22deg;--delay:.65s"></i>
+        <i class="petal" style="right:23%;top:14%;--turn:42deg;--delay:.45s"></i>
+        <i class="petal" style="right:12%;top:50%;--turn:74deg;--delay:.78s"></i>
+        <div class="envelope">
+          <div class="note">♥</div>
+          <span class="seal">♥</span>
+        </div>
+      </div>
+      <p class="date" id="anniversary-date"></p>
+      <h1 id="title">给你的一封周年信</h1>
+      <div class="message" id="message"></div>
+      <div class="actions">
+        <a class="continue" id="continue" href="./memories.html">打开我们的回忆 <span aria-hidden="true">→</span></a>
+        <button class="stay" id="stay" type="button" hidden>再读一会儿 · 暂停自动跳转</button>
+        <small id="stay-status" role="status" hidden>这一页会为你留着。</small>
+      </div>
+    </article>
+  </main>
+  <p id="fallback" style="text-align:center;margin:3rem 1rem"><a href="./memories.html">打开我们的回忆</a></p>
+  <script>
+    const date = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric',
+    }).formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]));
+    const destination = document.getElementById('continue').href;
+    const isAnniversary = date.year >= 2026 && date.month === 12 && [12, 13].includes(date.day);
+    if (!isAnniversary) {
+      location.replace(destination);
+    } else {
+      const letters = {
+        2026: [
+          '我们的第一年，有过小小的波折，也有很多想再过一遍的日子。这一年，我更懂你了，也比刚在一起的时候更喜欢你。',
+          '谢谢你和我一起把这一年过成了我们俩的故事。准备好了吗？第二年，我们继续牵着手走。',
+        ],
+      };
+      const message = letters[date.year] || [
+        '又到了我们约好的日子。回头看看，这一年又多了好多只属于我们的回忆。',
+        '谢谢你一直在我身边。新的一年，我们继续牵着手走。',
+      ];
+      document.getElementById('anniversary-date').textContent = `${date.year} · 12 · ${date.day}`;
+      for (const text of message) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        document.getElementById('message').append(paragraph);
+      }
+      document.getElementById('fallback').hidden = true;
+      document.getElementById('anniversary').hidden = false;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const stay = document.getElementById('stay');
+        stay.hidden = false;
+        const timer = setTimeout(() => location.replace(destination), 30000);
+        stay.addEventListener('click', () => {
+          clearTimeout(timer);
+          stay.hidden = true;
+          document.getElementById('stay-status').hidden = false;
+          document.getElementById('continue').focus();
+        });
+      }
+    }
+  </script>
 </body>
 </html>
