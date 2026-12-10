@@ -168,7 +168,8 @@
     }).formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]));
     const destination = document.getElementById('continue').href;
     const isAnniversary = date.year >= 2026 && date.month === 12 && [12, 13].includes(date.day);
-    if (!isAnniversary) {
+    const isTestDay = date.year === 2026 && date.month === 12 && date.day === 10;
+    if (!isAnniversary && !isTestDay) {
       location.replace(destination);
     } else {
       const letters = {
