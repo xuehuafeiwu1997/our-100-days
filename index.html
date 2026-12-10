@@ -162,7 +162,10 @@
       </div>
       <p class="date" id="anniversary-date"></p>
       <h1 id="title">给你的一封周年信</h1>
-      <div class="message" id="message"></div>
+      <div class="message" id="message">
+        <p>我们的第一年，有过小小的波折，也有很多想再过一遍的日子，跟你在一起的时候，总觉得时间过得特别快。</p>
+        <p>谢谢你和我一起把这一年过成了我们俩的故事。准备好了吗？第二年，我们继续牵着手走。</p>
+      </div>
       <div class="actions">
         <a class="continue" href="http://39.107.136.144/">开启新的记忆 <span aria-hidden="true">→</span></a>
         <a class="continue previous" id="continue" href="./memories.html">打开我们的回忆</a>
@@ -182,64 +185,7 @@
     if (!isAnniversary && !isTestDay) {
       location.replace(destination);
     } else {
-      const letters = {
-        2026: [
-          [
-            '我们的第一年，有过小小的波折，也有很多想再过一遍的日子。这一年，我更懂你了，也比刚在一起的时候更喜欢你。',
-            '谢谢你和我一起把这一年过成了我们俩的故事。准备好了吗？第二年，我们继续牵着手走。',
-          ],
-          [
-            '刚在一起的时候，我常常想，下次见面还要等多久。现在我更多想的是，下次见到你，有好多小事想讲给你听。',
-            '在一起一年啦。第二年，也请继续听我讲些没什么大不了、但我只想和你说的事。',
-          ],
-          [
-            '回想这一年，最舍不得忘掉的，反而是那些普通的时候：一起吃饭，随便走走，聊到谁都不记得最开始在聊什么。',
-            '如果第二年还能攒下很多这样的平常日子，我就已经很开心了。',
-          ],
-          [
-            '这一年我们有过不高兴，也慢慢学会了怎么把心里的话说给对方听。回过头看，珍贵的是每次聊开以后，又比之前更懂彼此一点。',
-            '第二年，我想多一点耐心，多一点见面，也多说几次我喜欢你。',
-          ],
-          [
-            '这份礼物里藏了一个小入口。以前，它替我们数着在一起的日子。今天，我想用它告诉你，和你一起过的这一年，我很喜欢。',
-            '接下来也一起记录吧。好玩的、好笑的，还有那些没拍照、却想起来就开心的瞬间。',
-          ],
-        ],
-      };
-      const options = letters[date.year] || [
-        [
-          '又到了我们约好的日子。回头看看，这一年又多了好多只属于我们的回忆。',
-          '谢谢你一直在我身边。新的一年，我们继续牵着手走。',
-        ],
-        [
-          '要选出这一年最值得记住的一天，我还真拿不定主意。只要是和你一起过的，随便翻到哪一页，我都有话想说。',
-          '今天先写一句最简单的：周年快乐，我还是很喜欢你。',
-        ],
-        [
-          '每年到这两天，我都想把最近的生活翻一遍。有些事记得清清楚楚，有些只记得当时和你笑了很久。',
-          '下一年也请和我一起，把这些小事慢慢攒起来。',
-        ],
-      ];
-      const storageKey = `anniversary-letter-${date.year}`;
-      let lastIndex = -1;
-      try {
-        lastIndex = Number.parseInt(localStorage.getItem(storageKey), 10);
-      } catch {
-        // The scanner may open a browser that blocks storage.
-      }
-      const choices = options.map((_, index) => index).filter(index => index !== lastIndex);
-      const nextIndex = choices[Math.floor(Math.random() * choices.length)];
-      try {
-        localStorage.setItem(storageKey, String(nextIndex));
-      } catch {
-        // The letter is still picked at random when storage is unavailable.
-      }
       document.getElementById('anniversary-date').textContent = `${date.year} · 12 · ${date.day}`;
-      for (const text of options[nextIndex]) {
-        const paragraph = document.createElement('p');
-        paragraph.textContent = text;
-        document.getElementById('message').append(paragraph);
-      }
       document.getElementById('fallback').hidden = true;
       document.getElementById('anniversary').hidden = false;
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
